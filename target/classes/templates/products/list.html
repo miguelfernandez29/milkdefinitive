@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="layout :: head('Product Management')"></head>
+<body>
+<nav th:replace="layout :: navbar"></nav>
+
+<div class="container mt-4">
+    <div th:replace="layout :: alerts"></div>
+    
+    <div class="row mb-3">
+        <div class="col">
+            <h2>Product Management</h2>
+        </div>
+        <div class="col-auto">
+            <a th:href="@{/products/add}" class="btn btn-success">Add New Product</a>
+            <a th:href="@{/}" class="btn btn-secondary">Exit</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <table class="table table-striped table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Description</th>
+                        <th>Price</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="product : ${products}">
+                        <td th:text="${product.id}"></td>
+                        <td th:text="${product.name}"></td>
+                        <td th:text="${product.description}"></td>
+                        <td th:text="${#numbers.formatDecimal(product.price, 1, 2)}"></td>
+                        <td>
+                            <a th:href="@{/products/edit/{id}(id=${product.id})}" class="btn btn-sm btn-primary btn-action">Edit</a>
+                            <a th:href="@{/products/delete/{id}(id=${product.id})}" class="btn btn-sm btn-danger btn-action">Delete</a>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(products)}">
+                        <td colspan="5" class="text-center">No products found</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<footer th:replace="layout :: footer"></footer>
+<script th:replace="layout :: scripts"></script>
+</body>
+</html>
