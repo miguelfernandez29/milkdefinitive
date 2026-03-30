@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="layout :: head('Milk Management System - Home')"></head>
+<body>
+<nav th:replace="layout :: navbar"></nav>
+
+<div class="container mt-4">
+    <div th:replace="layout :: alerts"></div>
+    
+    <div class="row">
+        <div class="col-12">
+            <h1 class="mb-4">Welcome to Milk Management System</h1>
+            <p class="lead">Manage your customers, products, and transactions efficiently.</p>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Customer Management</h5>
+                    <p class="card-text">Add, edit, and manage customer records.</p>
+                    <a th:href="@{/customers}" class="btn btn-primary">Go to Customers</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Product Management</h5>
+                    <p class="card-text">Manage your product catalog and pricing.</p>
+                    <a th:href="@{/products}" class="btn btn-primary">Go to Products</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Transaction Management</h5>
+                    <p class="card-text">Record and track sales transactions.</p>
+                    <a th:href="@{/transactions}" class="btn btn-primary">Go to Transactions</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer th:replace="layout :: footer"></footer>
+<script th:replace="layout :: scripts"></script>
+</body>
+</html>

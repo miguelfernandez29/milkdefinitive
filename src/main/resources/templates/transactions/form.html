@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="layout :: head('Transaction Form')"></head>
+<body>
+<nav th:replace="layout :: navbar"></nav>
+
+<div class="container mt-4">
+    <div th:replace="layout :: alerts"></div>
+    
+    <div class="row mb-3">
+        <div class="col">
+            <h2 th:text="${mode == 'ADD' ? 'Add New Transaction' : (mode == 'EDIT' ? 'Edit Transaction' : 'Delete Transaction')}">Transaction Form</h2>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <form th:if="${mode != 'DELETE'}" th:action="@{/transactions/save}" th:object="${transaction}" method="post">
+                <input type="hidden" name="mode" th:value="${mode}">
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label for="id" class="form-label">Transaction ID</label>
+                            <input type="number" class="form-control" id="id" th:field="*{id}" th:readonly="${mode == 'EDIT'}" required>
+                            <div th:if="${#fields.hasErrors('id')}" class="text-danger" th:errors="*{id}"></div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label for="tDate" class="form-label">Transaction Date</label>
+                            <input type="date" class="form-control" id="tDate" th:field="*{TDate}" required>
+                            <div th:if="${#fields.hasErrors('TDate')}" class="text-danger" th:errors="*{TDate}"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label for="custId" class="form-label">Customer</label>
+                            <select class="form-select" id="custId" th:field="*{custId}" required>
+                                <option value="">Select Customer</option>
+                                <option th:each="customer : ${customers}" th:value="${customer.id}" th:text="${customer.id + ' - ' + customer.name}"></option>
+                            </select>
+                            <div th:if="${#fields.hasErrors('custId')}" class="text-danger" th:errors="*{custId}"></div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label for="custName" class="form-label">Customer Name</label>
+                            <input type="text" class="form-control" id="custName" th:field="*{custName}" readonly>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label for="prodId" class="form-label">Product</label>
+                            <select class="form-select" id="prodId" th:field="*{prodId}" required>
+                                <option value="">Select Product</option>
+                                <option th:each="product : ${products}" th:value="${product.id}" th:text="${product.id + ' - ' + product.name}"></option>
+                            </select>
+                            <div th:if="${#fields.hasErrors('prodId')}" class="text-danger" th:errors="*{prodId}"></div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label for="prodName" class="form-label">Product Name</label>
+                            <input type="text" class="form-control" id="prodName" th:field="*{prodName}" readonly>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label for="quantity" class="form-label">Quantity</label>
+                            <input type="number" class="form-control" id="quantity" th:field="*{quantity}" min="1" required>
+                            <div th:if="${#fields.hasErrors('quantity')}" class="text-danger" th:errors="*{quantity}"></div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label for="price" class="form-label">Total Price (Auto-calculated)</label>
+                            <input type="number" step="0.01" class="form-control" id="price" th:field="*{price}" readonly>
+                            <small class="text-muted">Price will be calculated automatically based on product price and quantity</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">Save</button>
+                <a th:href="@{/transactions}" class="btn btn-secondary">Cancel</a>
+            </form>
+
+            <div th:if="${mode == 'DELETE'}">
+                <div class="alert alert-warning">
+                    <strong>Are you sure you want to delete this transaction?</strong>
+                </div>
+                
+                <dl class="row">
+                    <dt class="col-sm-3">Transaction ID</dt>
+                    <dd class="col-sm-9" th:text="${transaction.id}"></dd>
+                    
+                    <dt class="col-sm-3">Customer</dt>
+                    <dd class="col-sm-9" th:text="${transaction.custName != null ? transaction.custName : transaction.custId}"></dd>
+                    
+                    <dt class="col-sm-3">Product</dt>
+                    <dd class="col-sm-9" th:text="${transaction.prodName != null ? transaction.prodName : transaction.prodId}"></dd>
+                    
+                    <dt class="col-sm-3">Quantity</dt>
+                    <dd class="col-sm-9" th:text="${transaction.quantity}"></dd>
+                    
+                    <dt class="col-sm-3">Total Price</dt>
+                    <dd class="col-sm-9" th:text="${transaction.price != null ? #numbers.formatDecimal(transaction.price, 1, 2) : '-'}"></dd>
+                    
+                    <dt class="col-sm-3">Date</dt>
+                    <dd class="col-sm-9" th:text="${transaction.TDate}"></dd>
+                </dl>
+                
+                <form th:action="@{/transactions/delete/{id}(id=${transaction.id})}" method="post" style="display: inline;">
+                    <button type="submit" class="btn btn-danger">Confirm Delete</button>
+                </form>
+                <a th:href="@{/transactions}" class="btn btn-secondary">Cancel</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer th:replace="layout :: footer"></footer>
+<script th:replace="layout :: scripts"></script>
+<script th:inline="javascript">
+    document.addEventListener('DOMContentLoaded', function() {
+        var custSelect = document.getElementById('custId');
+        var prodSelect = document.getElementById('prodId');
+        var custNameInput = document.getElementById('custName');
+        var prodNameInput = document.getElementById('prodName');
+        
+        var customers = /*[[${customers}]]*/ [];
+        var products = /*[[${products}]]*/ [];
+        
+        if (custSelect) {
+            custSelect.addEventListener('change', function() {
+                var selectedId = parseInt(this.value);
+                var customer = customers.find(function(c) { return c.id === selectedId; });
+                if (customer && custNameInput) {
+                    custNameInput.value = customer.name;
+                } else if (custNameInput) {
+                    custNameInput.value = '';
+                }
+            });
+        }
+        
+        if (prodSelect) {
+            prodSelect.addEventListener('change', function() {
+                var selectedId = parseInt(this.value);
+                var product = products.find(function(p) { return p.id === selectedId; });
+                if (product && prodNameInput) {
+                    prodNameInput.value = product.name;
+                } else if (prodNameInput) {
+                    prodNameInput.value = '';
+                }
+            });
+        }
+    });
+</script>
+</body>
+</html>

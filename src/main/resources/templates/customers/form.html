@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="layout :: head('Customer Form')"></head>
+<body>
+<nav th:replace="layout :: navbar"></nav>
+
+<div class="container mt-4">
+    <div th:replace="layout :: alerts"></div>
+    
+    <div class="row mb-3">
+        <div class="col">
+            <h2 th:text="${mode == 'ADD' ? 'Add New Customer' : (mode == 'EDIT' ? 'Edit Customer' : 'Delete Customer')}">Customer Form</h2>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <form th:if="${mode != 'DELETE'}" th:action="@{/customers/save}" th:object="${customer}" method="post">
+                <input type="hidden" name="mode" th:value="${mode}">
+                
+                <div class="mb-3">
+                    <label for="id" class="form-label">ID</label>
+                    <input type="number" class="form-control" id="id" th:field="*{id}" th:readonly="${mode == 'EDIT'}" required>
+                    <div th:if="${#fields.hasErrors('id')}" class="text-danger" th:errors="*{id}"></div>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="name" class="form-label">Name</label>
+                    <input type="text" class="form-control" id="name" th:field="*{name}" required>
+                    <div th:if="${#fields.hasErrors('name')}" class="text-danger" th:errors="*{name}"></div>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="add1" class="form-label">Address Line 1</label>
+                    <input type="text" class="form-control" id="add1" th:field="*{add1}" required>
+                    <div th:if="${#fields.hasErrors('add1')}" class="text-danger" th:errors="*{add1}"></div>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="add2" class="form-label">Address Line 2</label>
+                    <input type="text" class="form-control" id="add2" th:field="*{add2}" required>
+                    <div th:if="${#fields.hasErrors('add2')}" class="text-danger" th:errors="*{add2}"></div>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="pincode" class="form-label">Pincode</label>
+                    <input type="number" class="form-control" id="pincode" th:field="*{pincode}" required>
+                    <div th:if="${#fields.hasErrors('pincode')}" class="text-danger" th:errors="*{pincode}"></div>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="phone" class="form-label">Phone</label>
+                    <input type="number" class="form-control" id="phone" th:field="*{phone}" required>
+                    <div th:if="${#fields.hasErrors('phone')}" class="text-danger" th:errors="*{phone}"></div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">Save</button>
+                <a th:href="@{/customers}" class="btn btn-secondary">Cancel</a>
+            </form>
+
+            <div th:if="${mode == 'DELETE'}">
+                <div class="alert alert-warning">
+                    <strong>Are you sure you want to delete this customer?</strong>
+                </div>
+                
+                <dl class="row">
+                    <dt class="col-sm-3">ID</dt>
+                    <dd class="col-sm-9" th:text="${customer.id}"></dd>
+                    
+                    <dt class="col-sm-3">Name</dt>
+                    <dd class="col-sm-9" th:text="${customer.name}"></dd>
+                    
+                    <dt class="col-sm-3">Address Line 1</dt>
+                    <dd class="col-sm-9" th:text="${customer.add1}"></dd>
+                    
+                    <dt class="col-sm-3">Address Line 2</dt>
+                    <dd class="col-sm-9" th:text="${customer.add2}"></dd>
+                    
+                    <dt class="col-sm-3">Pincode</dt>
+                    <dd class="col-sm-9" th:text="${customer.pincode}"></dd>
+                    
+                    <dt class="col-sm-3">Phone</dt>
+                    <dd class="col-sm-9" th:text="${customer.phone}"></dd>
+                </dl>
+                
+                <form th:action="@{/customers/delete/{id}(id=${customer.id})}" method="post" style="display: inline;">
+                    <button type="submit" class="btn btn-danger">Confirm Delete</button>
+                </form>
+                <a th:href="@{/customers}" class="btn btn-secondary">Cancel</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer th:replace="layout :: footer"></footer>
+<script th:replace="layout :: scripts"></script>
+</body>
+</html>
